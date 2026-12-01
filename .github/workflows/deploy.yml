@@ -50,9 +50,3 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Trigger deploy webhook
-        run: |
-          curl -v --fail-with-body -X POST "https://deploy.roes.ink/hooks/deploy" \
-            -H "Content-Type: application/json" \
-            -H "X-Webhook-Secret: ${{ secrets.DEPLOY_WEBHOOK_SECRET }}" \
-            -d '{"stack": "hermes-agent"}'
